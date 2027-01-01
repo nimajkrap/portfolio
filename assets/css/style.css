@@ -486,6 +486,10 @@ video {
     margin-left: 5px;
 }
 
+.project-content p + p {
+    margin-top: 10px;
+}
+
 .video-popup {
     display: none;
     position: fixed;
