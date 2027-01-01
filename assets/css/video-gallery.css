@@ -48,27 +48,23 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-top: 28px;
+    gap: 24px;
+    padding-top: 24px;
     padding-bottom: 20px;
 }
 
-.vg-head h2 {
-    font-size: clamp(18px, 2vw, 24px);
-}
-
 #video-gallery .vg-close {
-    font-family: 'SUIT-Regular';
-    font-size: 14px;
-    font-weight: 500;
-    padding: 9px 18px;
-    border: 1px solid #fff;
-    border-radius: 50px;
-    transition: 0.3s;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -8px;
+    transition: transform 0.3s;
 }
 
 #video-gallery .vg-close:hover {
-    background-color: #fff;
-    color: #000;
+    transform: rotate(90deg);
 }
 
 .vg-body {
@@ -118,7 +114,13 @@
     font-size: clamp(18px, 2vw, 26px);
     font-weight: 500;
     line-height: 1.35;
-    word-break: keep-all;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.vg-now > div:first-child {
+    min-width: 0;
 }
 
 .vg-move {
@@ -149,13 +151,10 @@
 
 /* 카테고리 */
 .vg-tabs {
-    position: sticky;
-    top: 0;
-    z-index: 2;
+    position: relative;
+    min-width: 0;
     display: flex;
     gap: 28px;
-    padding: 12px 0 18px;
-    background-color: #000;
     overflow-x: auto;
     scrollbar-width: none;
 }
@@ -238,7 +237,9 @@
     font-size: 16px;
     font-weight: 500;
     line-height: 1.45;
-    word-break: keep-all;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .vg-card[aria-current] .vg-thumb {

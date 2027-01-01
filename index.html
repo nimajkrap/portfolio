@@ -614,10 +614,10 @@
     <!-- contact -->
 
     <!-- hotping video gallery -->
-    <dialog id="video-gallery" aria-labelledby="vg-heading">
+    <dialog id="video-gallery" aria-label="HOTPING 영상">
         <div class="vg-head">
-            <h2 id="vg-heading">HOTPING VIDEO</h2>
-            <button type="button" class="vg-close">CLOSE</button>
+            <div class="vg-tabs" role="group" aria-label="카테고리"></div>
+            <button type="button" class="vg-close" aria-label="닫기"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 4l20 20M24 4L4 24"/></svg></button>
         </div>
         <div class="vg-body">
             <div class="vg-inner">
@@ -634,7 +634,6 @@
                         </div>
                     </div>
                 </div>
-                <div class="vg-tabs" role="group" aria-label="카테고리"></div>
                 <div class="vg-grid"></div>
             </div>
         </div>
