@@ -188,6 +188,70 @@
     margin-left: 4px;
 }
 
+/* 정렬 */
+.vg-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 0 12px;
+}
+
+.vg-sorts {
+    display: flex;
+    gap: 18px;
+}
+
+#video-gallery .vg-sort {
+    font-size: 15px;
+    color: #8c8c8c;
+    padding: 6px 0;
+    transition: color 0.3s;
+}
+
+#video-gallery .vg-sort:hover {
+    color: #fff;
+}
+
+#video-gallery .vg-sort[aria-pressed="true"] {
+    color: #fff;
+    font-weight: 500;
+}
+
+.vg-date {
+    font-size: 13px;
+    color: #8c8c8c;
+}
+
+/* 썸네일 위 조회수, 댓글 수 */
+.vg-stats {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    display: flex;
+    gap: 10px;
+    padding: 3px 9px;
+    border-radius: 50px;
+    background-color: rgba(0, 0, 0, 0.78);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.vg-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.vg-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
 /* 영상 목록 */
 .vg-grid {
     display: grid;
@@ -306,6 +370,32 @@
     .vg-thumb {
         border-radius: 10px;
         margin-bottom: 8px;
+    }
+
+    .vg-sorts {
+        gap: 14px;
+    }
+
+    #video-gallery .vg-sort {
+        font-size: 14px;
+    }
+
+    .vg-date {
+        font-size: 11px;
+        text-align: right;
+    }
+
+    .vg-stats {
+        top: 5px;
+        left: 5px;
+        gap: 7px;
+        padding: 2px 7px;
+        font-size: 11px;
+    }
+
+    .vg-stat svg {
+        width: 12px;
+        height: 12px;
     }
 
     .vg-meta {
