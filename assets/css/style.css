@@ -486,14 +486,6 @@ video {
     margin-left: 5px;
 }
 
-.project-content p + p {
-    margin-top: 12px;
-}
-
-.link a[role="button"] {
-    cursor: pointer;
-}
-
 .video-popup {
     display: none;
     position: fixed;

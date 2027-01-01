@@ -1,0 +1,324 @@
+@charset "UTF-8";
+
+/* === HOTPING 영상 갤러리 === */
+.vg-open {
+    overflow: hidden;
+}
+
+#video-gallery {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    border: 0;
+    background-color: #000;
+    color: #fff;
+}
+
+#video-gallery[open] {
+    display: flex;
+    flex-direction: column;
+    animation: vg-fade 0.3s ease-out;
+}
+
+#video-gallery button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+#video-gallery button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+}
+
+.vg-head,
+.vg-inner {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.vg-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 28px;
+    padding-bottom: 20px;
+}
+
+.vg-head h2 {
+    font-size: clamp(18px, 2vw, 24px);
+}
+
+#video-gallery .vg-close {
+    font-family: 'SUIT-Regular';
+    font-size: 14px;
+    font-weight: 500;
+    padding: 9px 18px;
+    border: 1px solid #fff;
+    border-radius: 50px;
+    transition: 0.3s;
+}
+
+#video-gallery .vg-close:hover {
+    background-color: #fff;
+    color: #000;
+}
+
+.vg-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-color: #444 #000;
+}
+
+/* 재생 화면 */
+.vg-stage {
+    max-width: min(100%, calc((100dvh - 250px) * 16 / 9));
+    min-width: min(100%, 480px);
+    margin: 0 auto 64px;
+}
+
+.vg-screen {
+    aspect-ratio: 16 / 9;
+    background-color: #111;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.vg-screen iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.vg-now {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding-top: 18px;
+}
+
+.vg-now-category {
+    font-size: 14px;
+    color: #a6a6a6;
+}
+
+.vg-now-title {
+    font-family: 'Pretendard';
+    font-size: clamp(18px, 2vw, 26px);
+    font-weight: 500;
+    line-height: 1.35;
+    word-break: keep-all;
+}
+
+.vg-move {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+#video-gallery .vg-move button {
+    width: 46px;
+    height: 46px;
+    border: 1px solid #666;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    transition: 0.3s;
+}
+
+#video-gallery .vg-move button:not(:disabled):hover {
+    background-color: #AE0000;
+    border-color: #AE0000;
+}
+
+#video-gallery .vg-move button:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+/* 카테고리 */
+.vg-tabs {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    gap: 28px;
+    padding: 12px 0 18px;
+    background-color: #000;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.vg-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+#video-gallery .vg-tab {
+    flex-shrink: 0;
+    font-size: clamp(16px, 1.6vw, 20px);
+    font-weight: 500;
+    color: #8c8c8c;
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
+    transition: color 0.3s;
+}
+
+#video-gallery .vg-tab:hover {
+    color: #fff;
+}
+
+#video-gallery .vg-tab[aria-pressed="true"] {
+    color: #fff;
+    border-bottom-color: #AE0000;
+}
+
+.vg-tab sup {
+    font-size: 11px;
+    font-weight: 400;
+    margin-left: 4px;
+}
+
+/* 영상 목록 */
+.vg-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 40px 20px;
+    align-items: start;
+    padding: 14px 0 80px;
+}
+
+#video-gallery .vg-card {
+    display: block;
+    text-align: left;
+    animation: vg-rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i) * 45ms);
+}
+
+.vg-thumb {
+    display: block;
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: #1a1a1a;
+    margin-bottom: 12px;
+}
+
+.vg-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease, opacity 0.3s;
+}
+
+.vg-card:hover .vg-thumb img {
+    transform: scale(1.06);
+}
+
+.vg-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #a6a6a6;
+}
+
+.vg-title {
+    display: block;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.45;
+    word-break: keep-all;
+}
+
+.vg-card[aria-current] .vg-thumb {
+    box-shadow: 0 0 0 2px #000, 0 0 0 4px #AE0000;
+}
+
+.vg-card[aria-current] .vg-thumb img {
+    opacity: 0.45;
+}
+
+.vg-card[aria-current] .vg-thumb::after {
+    content: "재생 중";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+@keyframes vg-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes vg-rise {
+    from {
+        opacity: 0;
+        transform: translateY(36px);
+    }
+}
+
+@media (max-width: 1080px) {
+    .vg-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 810px) {
+    .vg-head {
+        padding-top: 18px;
+        padding-bottom: 12px;
+    }
+
+    .vg-stage {
+        max-width: 100%;
+        margin-bottom: 36px;
+    }
+
+    .vg-screen {
+        border-radius: 12px;
+    }
+
+    .vg-tabs {
+        gap: 20px;
+    }
+
+    .vg-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 26px 12px;
+    }
+
+    .vg-thumb {
+        border-radius: 10px;
+        margin-bottom: 8px;
+    }
+
+    .vg-meta {
+        font-size: 12px;
+    }
+
+    .vg-title {
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #video-gallery[open],
+    #video-gallery .vg-card {
+        animation: none;
+    }
+}
