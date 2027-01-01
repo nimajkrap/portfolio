@@ -391,9 +391,8 @@ video {
     margin-bottom: 0.3%;
 }
 
-.about-text:nth-child(8),
-.about-text:nth-child(10) {
-    justify-content: flex-end;
+.about-text .text-rignt {
+    margin-left: auto;
 }
 
 
