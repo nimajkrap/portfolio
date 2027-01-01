@@ -1,23 +1,10 @@
-// SKill
-$(window).scroll(function () {
-    const skillTop = $('#skill').offset().top;
-    const scrollTop = $(window).scrollTop();
-    const windowHeight = $(window).height();
-
-    if (scrollTop + windowHeight > skillTop + 500) {
-        $('.program').addClass('program-ani');
-        $('.program2').addClass('program-ani2');
-        $('.program3').addClass('program-ani3');
-        $('.program4').addClass('program-ani4');
-        $('.program5').addClass('program-ani5');
-    } else {
-        $('.program').removeClass('program-ani');
-        $('.program2').removeClass('program-ani2');
-        $('.program3').removeClass('program-ani3');
-        $('.program4').removeClass('program-ani4');
-        $('.program5').removeClass('program-ani5');
-    }
-});
+// Skill: 화면에 들어오면 칸이 채워짐
+const skillSection = document.querySelector('#skill');
+if (skillSection) {
+    new IntersectionObserver(([entry]) => {
+        skillSection.classList.toggle('skill-on', entry.isIntersecting);
+    }, { threshold: 0.35 }).observe(skillSection);
+}
 
 
 // mobile nav

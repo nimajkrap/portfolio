@@ -541,62 +541,28 @@ video {
     margin-left: -20px;
 }
 
-.skill-top {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    gap: 0 20px;
-    margin-bottom: clamp(10px, 2.5vw, 20px);
-}
-
-.skill-bottom {
-    width: 100%;
-    margin: auto;
-    display: flex;
-    justify-content: space-between;
-    gap: 0 20px;
+.skill-list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
     padding-bottom: clamp(50px, 2.5vw, 100px);
 }
 
-.skill-top p,
-.skill-middle p,
-.skill-bottom p {
-    font-family: 'SUIT-Regular';
-    color: #000;
-    text-align: center;
-    margin-top: 32%;
-    font-weight: 500;
-    font-size: clamp(12px, 2.5vw, 16px);
-}
-
-.skill-top h5,
-.skill-middle h5,
-.skill-bottom h5 {
-    color: #000;
-    text-align: center;
-    font-size: clamp(18px, 2.5vw, 36px);
-}
-
-.program,
-.program2,
-.program3,
-.program4,
-.program5 {
-    width: 25%;
-    height: 25%;
+.skill-item {
+    position: relative;
+    z-index: 3;
     aspect-ratio: 1 / 1;
     border: 1px solid #fff;
     box-sizing: border-box;
+    color: #000;
+    text-align: center;
 }
 
-.program::before,
-.program2::before,
-.program3::before,
-.program4::before,
-.program5::before {
-    bottom: 0;
-    position: absolute;
+.skill-item::before {
     content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
     width: 100%;
     height: 0;
     background: #fff;
@@ -604,37 +570,23 @@ video {
     z-index: -1;
 }
 
-.program-ani::before {
-    height: 100%;
+.skill-on .skill-item::before {
+    height: var(--level);
 }
 
-.program-ani2::before {
-    height: 95%;
+.skill-item p {
+    font-family: 'SUIT-Regular';
+    margin-top: 32%;
+    font-weight: 500;
+    font-size: clamp(12px, 2.5vw, 16px);
 }
 
-.program-ani3::before {
-    height: 90%;
+.skill-item h5 {
+    font-size: clamp(18px, 2.5vw, 36px);
 }
 
-.program-ani4::before {
-    height: 85%;
-}
-
-.program-ani5::before {
-    height: 75%;
-}
-
-.program,
-.program2,
-.program3,
-.program4,
-.program5 {
-    position: relative;
-    z-index: 3;
-}
-
-.skill-in-media {
-    display: none;
+.skill-item span {
+    font-size: clamp(11px, 1.2vw, 14px);
 }
 
 
@@ -962,62 +914,23 @@ video {
 
 
     /* === skill === */
-    .skill-in {
-        display: none;
+    .skill-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
     }
 
-    .skill-in-media {
-        max-width: 1320px;
-        width: 100%;
-        margin: auto;
-        padding: clamp(50px, 2.5vw, 100px) 20px;
-        box-sizing: border-box;
-
-        display: block;
+    .skill-item {
+        aspect-ratio: 3 / 2;
     }
 
-    .skill-middle {
-        width: 100%;
-        display: flex;
-        justify-content: space-between;
-        gap: 0 10px;
-
+    .skill-item p {
+        margin-top: 19%;
+        font-size: 13px;
     }
 
-    .skill-top,
-    .skill-middle {
-        margin-bottom: clamp(20px, 2.5vw, 40px);
-    }
-
-    .skill-top p,
-    .skill-middle p,
-    .skill-bottom p {
-        font-family: 'SUIT-Regular';
-        color: #000;
-        text-align: center;
-        margin-top: 30%;
-        font-weight: 500;
-        font-size: clamp(10px, 2.5vw, 24px);
-    }
-
-    .skill-top h5,
-    .skill-middle h5,
-    .skill-bottom h5 {
-        color: #000;
-        text-align: center;
-        font-size: clamp(16px, 4.5vw, 36px);
-    }
-
-    .program,
-    .program2,
-    .program3,
-    .program4,
-    .program5 {
-        width: 30%;
-        height: 30%;
-        aspect-ratio: 1 / 1;
-        border: 1px solid #fff;
-        box-sizing: border-box;
+    .skill-item h5 {
+        font-size: 22px;
+        line-height: 1.3;
     }
 
     /* === skill === */
