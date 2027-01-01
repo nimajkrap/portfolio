@@ -706,6 +706,14 @@ video {
     font-size: clamp(10px, 1.5vw, 18px);
 }
 
+.contact-list a {
+    transition: color 0.3s;
+}
+
+.contact-list a:hover {
+    color: #AE0000;
+}
+
 /* ===== tablet ===== */
 
 @media (max-width: 1024px) {
